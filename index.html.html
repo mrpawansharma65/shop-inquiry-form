@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Inquiry Registration Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f2340;
+    --gold: #c9963a;
+    --gold-light: #f0c97a;
+    --cream: #fdf8f0;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --border: #e2d9c8;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #0f2340 0%, #1a3a60 40%, #0f2340 100%);
+    min-height: 100vh;
+    padding: 32px 16px;
+  }
+
+  .form-container {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--cream);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,150,58,0.3);
+    animation: slideUp 0.7s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HEADER */
+  .form-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3d6e 100%);
+    padding: 40px 48px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201,150,58,0.04) 40px, rgba(201,150,58,0.04) 80px);
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,150,58,0.15);
+    border: 1px solid rgba(201,150,58,0.4);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  .form-header h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 6px;
+    position: relative;
+  }
+
+  .form-header h1 span { color: var(--gold); }
+  .form-header p { color: rgba(255,255,255,0.6); font-size: 14px; position: relative; }
+
+  .photo-box {
+    position: absolute;
+    right: 48px; top: 50%;
+    transform: translateY(-50%);
+    width: 88px; height: 108px;
+    border: 2px dashed rgba(201,150,58,0.5);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: rgba(255,255,255,0.04);
+    transition: all 0.3s;
+  }
+
+  .photo-box:hover { border-color: var(--gold); background: rgba(201,150,58,0.08); }
+  .photo-box input { display: none; }
+  .photo-box svg { opacity: 0.5; margin-bottom: 6px; }
+  .photo-box span { color: rgba(255,255,255,0.5); font-size: 10px; text-align: center; line-height: 1.4; }
+
+  /* PROGRESS */
+  .progress-bar {
+    background: var(--navy);
+    padding: 0 48px;
+    display: flex;
+  }
+
+  .progress-step {
+    flex: 1;
+    padding: 13px 0;
+    text-align: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+  }
+
+  .progress-step.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .progress-step.done  { color: rgba(201,150,58,0.6); border-bottom-color: rgba(201,150,58,0.3); }
+
+  /* BODY */
+  .form-body { padding: 40px 48px; }
+
+  .section { display: none; animation: fadeIn 0.4s ease both; }
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 26px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sec-icon {
+    width: 36px; height: 36px;
+    background: var(--navy);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .section-title h2 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--navy); font-weight: 600; }
+  .section-title p  { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+  /* GRID */
+  .form-grid { display: grid; gap: 18px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: 1fr 1fr 1fr; }
+  .s2 { grid-column: span 2; }
+
+  /* FIELDS */
+  .field { display: flex; flex-direction: column; gap: 5px; }
+
+  label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--navy);
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .req { color: var(--gold); font-size: 14px; line-height: 1; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="date"],
+  input[type="url"],
+  textarea, select {
+    padding: 10px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--navy);
+    background: var(--white);
+    outline: none;
+    transition: all 0.25s;
+    width: 100%;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,150,58,0.12);
+  }
+
+  input::placeholder, textarea::placeholder { color: #c4b89a; font-weight: 300; }
+  textarea { resize: vertical; min-height: 88px; }
+
+  /* RADIO */
+  .radio-group { display: flex; gap: 12px; margin-top: 4px; }
+
+  .radio-option {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 15px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: var(--white);
+  }
+
+  .radio-option:hover { border-color: var(--gold); background: #fffdf5; }
+  .radio-option input[type="radio"] { display: none; }
+
+  .radio-dot {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .radio-option.selected { border-color: var(--gold); background: #fffdf5; }
+  .radio-option.selected .radio-dot { border-color: var(--gold); background: var(--gold); }
+  .radio-option.selected .radio-dot::after { content: ''; width: 6px; height: 6px; background: white; border-radius: 50%; }
+  .radio-label { font-size: 13px; font-weight: 500; color: var(--navy); }
+
+  /* FILE UPLOAD */
+  .file-upload {
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: var(--white);
+    position: relative;
+  }
+
+  .file-upload:hover { border-color: var(--gold); background: #fffdf5; }
+  .file-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .file-upload .fu-icon { font-size: 22px; margin-bottom: 5px; }
+  .file-upload strong { color: var(--navy); font-size: 12px; display: block; margin-bottom: 3px; }
+  .file-upload p { font-size: 11px; color: var(--gray); }
+  .file-upload .fu-types { font-size: 10px; color: #c4b89a; margin-top: 3px; }
+  .file-upload.done { border-color: #86efac; background: #f0fdf4; }
+
+  /* DOC GRID */
+  .doc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .doc-item {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    transition: border 0.25s;
+  }
+
+  .doc-item:hover { border-color: var(--gold); }
+  .doc-item.full { grid-column: span 2; }
+
+  .doc-item-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+
+  .doc-badge {
+    width: 32px; height: 32px;
+    background: var(--navy);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .doc-info strong { font-size: 12px; color: var(--navy); display: block; }
+  .doc-info span   { font-size: 11px; color: var(--gray); }
+
+  .doc-btn {
+    width: 100%;
+    padding: 8px;
+    border: 1.5px dashed var(--border);
+    border-radius: 6px;
+    background: var(--cream);
+    color: var(--gray);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s;
+  }
+
+  .doc-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .doc-btn:hover { border-color: var(--gold); color: var(--navy); background: #fffdf5; }
+  .doc-btn.done  { border-color: #86efac; color: #16a34a; background: #f0fdf4; }
+
+  /* NDA */
+  .nda-scroll {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    max-height: 170px;
+    overflow-y: auto;
+    font-size: 12px;
+    color: #4b5563;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  .nda-scroll h4 { color: var(--navy); font-size: 13px; margin-bottom: 8px; }
+
+  .check-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border 0.25s;
+  }
+
+  .check-wrap:hover { border-color: var(--gold); }
+
+  .custom-chk {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s;
+  }
+
+  .custom-chk.on { background: var(--gold); border-color: var(--gold); }
+  .custom-chk.on::after { content: '✓'; color: white; font-size: 12px; font-weight: 700; }
+  .check-text { font-size: 12px; color: #4b5563; line-height: 1.6; }
+  .check-text strong { color: var(--navy); }
+
+  /* NAV */
+  .form-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 48px;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+  }
+
+  .btn {
+    padding: 11px 26px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s;
+  }
+
+  .btn-back { background: transparent; color: var(--gray); border: 1.5px solid var(--border); }
+  .btn-back:hover { background: var(--cream); color: var(--navy); }
+
+  .btn-next {
+    background: linear-gradient(135deg, var(--gold), #b8832e);
+    color: white;
+    box-shadow: 0 4px 14px rgba(201,150,58,0.35);
+  }
+
+  .btn-next:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,150,58,0.45); }
+
+  .btn-submit {
+    background: linear-gradient(135deg, var(--navy), #1e3d6e);
+    color: white;
+    box-shadow: 0 4px 14px rgba(15,35,64,0.3);
+  }
+
+  .btn-submit:hover { transform: translateY(-1px); }
+
+  .step-info { text-align: center; font-size: 12px; color: var(--gray); }
+
+  .dots { display: flex; gap: 5px; justify-content: center; margin-top: 5px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); transition: all 0.3s; }
+  .dot.active { background: var(--gold); width: 16px; border-radius: 3px; }
+  .dot.done   { background: rgba(201,150,58,0.45); }
+
+  /* SUCCESS */
+  .success-screen { display: none; padding: 56px 48px; text-align: center; }
+
+  .s-icon {
+    width: 76px; height: 76px;
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+    font-size: 34px;
+    box-shadow: 0 8px 24px rgba(22,163,74,0.3);
+    animation: pop 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  @keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .success-screen h2 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--navy); margin-bottom: 10px; }
+  .success-screen p  { color: var(--gray); font-size: 14px; line-height: 1.7; }
+  .ref-id { font-size: 13px; color: var(--gray); margin-top: 12px; }
+  .ref-id strong { color: var(--navy); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .form-header { padding: 26px 22px; }
+    .photo-box   { display: none; }
+    .form-body   { padding: 26px 20px; }
+    .form-nav    { padding: 18px 20px; }
+    .progress-bar{ padding: 0 20px; }
+    .g2, .g3    { grid-template-columns: 1fr; }
+    .s2          { grid-column: span 1; }
+    .doc-grid    { grid-template-columns: 1fr; }
+    .doc-item.full { grid-column: span 1; }
+    .form-header h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+
+  <!-- HEADER -->
+  <div class="form-header">
+    <div class="header-badge">&#9679; Inquiry Management System</div>
+    <h1>Shop <span>Registration</span> Form</h1>
+    <p>Complete all sections carefully &bull; English</p>
+
+    <div class="photo-box" onclick="document.getElementById('hdrPhoto').click()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+      </svg>
+      <span>Upload<br>Photo</span>
+      <input type="file" id="hdrPhoto" accept="image/*">
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-bar">
+    <div class="progress-step active" id="ps1">Personal</div>
+    <div class="progress-step"        id="ps2">Shop</div>
+    <div class="progress-step"        id="ps3">Documents</div>
+    <div class="progress-step"        id="ps4">NDA &amp; Submit</div>
+  </div>
+
+  <!-- FORM BODY -->
+  <div class="form-body" id="formBody">
+
+    <!-- STEP 1 -->
+    <div class="section active" id="step1">
+      <div class="section-title">
+        <div class="sec-icon">&#128100;</div>
+        <div><h2>Personal Details</h2><p>Your basic information and contact details</p></div>
+      </div>
+
+      <div class="form-grid g2">
+        <div class="field"><label>Full Name <span class="req">*</span></label><input type="text" placeholder="Enter your full name"></div>
+        <div class="field"><label>Surname <span class="req">*</span></label><input type="text" placeholder="Enter your surname"></div>
+        <div class="field"><label>Date of Birth <span class="req">*</span></label><input type="date"></div>
+        <div class="field"><label>Age</label><input type="number" placeholder="e.g. 28" min="18" max="100"></div>
+        <div class="field s2"><label>Education Qualification <span class="req">*</span></label><input type="text" placeholder="e.g. B.Com, MBA, 12th Pass"></div>
+        <div class="field"><label>Contact No. <span class="req">*</span></label><input type="tel" placeholder="10-digit mobile number"></div>
+        <div class="field"><label>Email Address <span class="req">*</span></label><input type="email" placeholder="you@email.com"></div>
+        <div class="field"><label>Native Place</label><input type="text" placeholder="City / Village"></div>
+        <div class="field s2"><label>Current Address <span class="req">*</span></label><textarea placeholder="Enter your full current address..."></textarea></div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="section" id="step2">
+      <div class="section-title">
+        <div class="sec-icon">&#127978;</div>
+        <div><h2>Shop Details</h2><p>Shop location and size information</p></div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>Shop Ownership <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-option" id="rc-own" onclick="pickRadio('own')">
+              <input type="radio" name="ownership" value="own">
+              <div class="radio-dot" id="rd-own"></div>
+              <span class="radio-label">&#128273; Own</span>
+            </label>
+            <label class="radio-option" id="rc-rent" onclick="pickRadio('rent')">
+              <input type="radio" name="ownership" value="rent">
+              <div class="radio-dot" id="rd-rent"></div>
+              <span class="radio-label">&#129309; Rent</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-grid g2">
+          <div class="field s2"><label>Shop Address <span class="req">*</span></label><textarea placeholder="Full shop address..."></textarea></div>
+          <div class="field"><label>Shop Size (sq ft)</label><input type="number" placeholder="e.g. 350" min="1"></div>
+          <div class="field"><label>Google Map Link</label><input type="url" placeholder="https://maps.google.com/..."></div>
+          <div class="field"><label>Latitude</label><input type="text" placeholder="e.g. 18.5204"></div>
+          <div class="field"><label>Longitude</label><input type="text" placeholder="e.g. 73.8567"></div>
+        </div>
+
+        <div class="section-title" style="margin-top:10px">
+          <div class="sec-icon">&#128247;</div>
+          <div><h2>Shop Photos</h2><p>Upload clear photos of your shop</p></div>
+        </div>
+
+        <div class="form-grid g3">
+          <div class="field">
+            <label>Front View <span class="req">*</span></label>
+            <div class="file-upload" id="fu1">
+              <input type="file" accept="image/*" onchange="markUpload('fu1',this)">
+              <div class="fu-icon">&#127978;</div>
+              <strong>Front View</strong>
+              <p>Click to upload</p>
+              <span class="fu-types">JPG/PNG &bull; Max 5MB</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Inside View</label>
+            <div class="file-upload" id="fu2">
+              <input type="file" accept="image/*" onchange="markUpload('fu2',this)">
+              <div class="fu-icon">&#128508;</div>
+              <strong>Inside View</strong>
+              <p>Click to upload</p>
+              <span class="fu-types">JPG/PNG &bull; Max 5MB</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Location Photo</label>
+            <div class="file-upload" id="fu3">
+              <input type="file" accept="image/*" onchange="markUpload('fu3',this)">
+              <div class="fu-icon">&#128205;</div>
+              <strong>Location</strong>
+              <p>Click to upload</p>
+              <span class="fu-types">JPG/PNG &bull; Max 5MB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="section" id="step3">
+      <div class="section-title">
+        <div class="sec-icon">&#128196;</div>
+        <div><h2>Upload Documents</h2><p>All documents must be PDF format</p></div>
+      </div>
+
+      <div class="doc-grid">
+        <div class="doc-item">
+          <div class="doc-item-header">
+            <div class="doc-badge">&#128219;</div>
+            <div class="doc-info"><strong>ID Proof <span class="req">*</span></strong><span>Aadhaar Card / PAN Card</span></div>
+          </div>
+          <button class="doc-btn" id="db1"><input type="file" accept=".pdf" onchange="docDone('db1',this)">&#128206; Choose PDF File</button>
+        </div>
+
+        <div class="doc-item">
+          <div class="doc-item-header">
+            <div class="doc-badge">&#127968;</div>
+            <div class="doc-info"><strong>Address Proof <span class="req">*</span></strong><span>Light Bill / Rent Agreement</span></div>
+          </div>
+          <button class="doc-btn" id="db2"><input type="file" accept=".pdf" onchange="docDone('db2',this)">&#128206; Choose PDF File</button>
+        </div>
+
+        <div class="doc-item">
+          <div class="doc-item-header">
+            <div class="doc-badge">&#127978;</div>
+            <div class="doc-info"><strong>Shop Document <span class="req">*</span></strong><span>Light Bill / Rent Agreement</span></div>
+          </div>
+          <button class="doc-btn" id="db3"><input type="file" accept=".pdf" onchange="docDone('db3',this)">&#128206; Choose PDF File</button>
+        </div>
+
+        <div class="doc-item">
+          <div class="doc-item-header">
+            <div class="doc-badge">&#128247;</div>
+            <div class="doc-info"><strong>Shop Photos PDF</strong><span>All sides combined</span></div>
+          </div>
+          <button class="doc-btn" id="db4"><input type="file" accept=".pdf" onchange="docDone('db4',this)">&#128206; Choose PDF File</button>
+        </div>
+
+        <div class="doc-item full">
+          <div class="doc-item-header">
+            <div class="doc-badge">&#128203;</div>
+            <div class="doc-info"><strong>Biodata / CV</strong><span>Qualification documents</span></div>
+          </div>
+          <button class="doc-btn" id="db5"><input type="file" accept=".pdf" onchange="docDone('db5',this)">&#128206; Choose PDF File</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="section" id="step4">
+      <div class="section-title">
+        <div class="sec-icon">&#128220;</div>
+        <div><h2>Terms &amp; Conditions / NDA</h2><p>Read carefully before submitting</p></div>
+      </div>
+
+      <div class="nda-scroll">
+        <h4>Non-Disclosure Agreement (NDA)</h4>
+        <p><strong>1. Confidentiality:</strong> All information provided in this form is strictly confidential and will be used solely for processing your shop inquiry. We will not share your data with any third party without your consent.</p><br>
+        <p><strong>2. Data Usage:</strong> Information collected will be stored securely. You may request deletion of your data at any time.</p><br>
+        <p><strong>3. Accuracy:</strong> You confirm that all information provided is true, accurate, and complete. False information may result in rejection of your inquiry.</p><br>
+        <p><strong>4. Document Authenticity:</strong> All uploaded documents must be genuine. Uploading forged documents is a violation and may result in legal action.</p><br>
+        <p><strong>5. Communication:</strong> By submitting, you agree to receive communications related to your inquiry via your provided contact details.</p><br>
+        <p><strong>6. Right to Reject:</strong> We reserve the right to reject any inquiry at our discretion without obligation to provide reasons.</p>
+      </div>
+
+      <div class="check-wrap" onclick="toggleNda()">
+        <div class="custom-chk" id="ndaChk"></div>
+        <div class="check-text">
+          I have read and agree to the <strong>Terms &amp; Conditions</strong> and <strong>Non-Disclosure Agreement (NDA)</strong>. I confirm all information is accurate and documents uploaded are genuine.
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="successScreen">
+      <div class="s-icon">&#10003;</div>
+      <h2>Inquiry Submitted!</h2>
+      <p>Thank you for submitting your shop inquiry.<br>We will contact you within <strong>2&ndash;3 business days</strong><br>on your registered mobile and email.</p>
+      <p class="ref-id">Reference ID: <strong id="refNum"></strong></p>
+    </div>
+
+  </div><!-- /form-body -->
+
+  <!-- NAVIGATION -->
+  <div class="form-nav" id="formNav">
+    <button class="btn btn-back" id="btnBack" onclick="prevStep()" style="visibility:hidden">&#8592; Back</button>
+    <div class="step-info">
+      <span id="stepLbl">Step 1 of 4</span>
+      <div class="dots">
+        <div class="dot active" id="d1"></div>
+        <div class="dot" id="d2"></div>
+        <div class="dot" id="d3"></div>
+        <div class="dot" id="d4"></div>
+      </div>
+    </div>
+    <button class="btn btn-next" id="btnNext" onclick="nextStep()">Next &#8594;</button>
+  </div>
+
+</div><!-- /form-container -->
+
+<script>
+var cur = 1, ndaOn = false;
+
+function pickRadio(v) {
+  ['own','rent'].forEach(function(t) {
+    var rc = document.getElementById('rc-'+t);
+    var rd = document.getElementById('rd-'+t);
+    rc.classList.toggle('selected', t === v);
+    rd.innerHTML = t === v ? '<span style="width:6px;height:6px;background:#fff;border-radius:50%;display:block;margin:auto"></span>' : '';
+    rd.style.background   = t === v ? '#c9963a' : '';
+    rd.style.borderColor  = t === v ? '#c9963a' : '';
+  });
+}
+
+function markUpload(id, inp) {
+  if (!inp.files.length) return;
+  var box = document.getElementById(id);
+  box.classList.add('done');
+  box.querySelector('strong').textContent = inp.files[0].name.substring(0,22) + (inp.files[0].name.length > 22 ? '...' : '');
+  box.querySelector('p').textContent = 'File selected \u2713';
+}
+
+function docDone(id, inp) {
+  if (!inp.files.length) return;
+  var btn = document.getElementById(id);
+  btn.classList.add('done');
+  btn.innerHTML = '\u2705 ' + inp.files[0].name.substring(0,26) + (inp.files[0].name.length > 26 ? '...' : '');
+}
+
+function toggleNda() {
+  ndaOn = !ndaOn;
+  document.getElementById('ndaChk').classList.toggle('on', ndaOn);
+}
+
+function updateUI() {
+  for (var i = 1; i <= 4; i++) {
+    document.getElementById('step' + i).classList.toggle('active', i === cur);
+    document.getElementById('ps' + i).className = 'progress-step' + (i === cur ? ' active' : i < cur ? ' done' : '');
+    var d = document.getElementById('d' + i);
+    d.className = 'dot' + (i === cur ? ' active' : i < cur ? ' done' : '');
+  }
+  document.getElementById('stepLbl').textContent = 'Step ' + cur + ' of 4';
+  document.getElementById('btnBack').style.visibility = cur > 1 ? 'visible' : 'hidden';
+  var nb = document.getElementById('btnNext');
+  if (cur === 4) {
+    nb.textContent = '\u2713 Submit Inquiry';
+    nb.className = 'btn btn-submit';
+  } else {
+    nb.innerHTML = 'Next &#8594;';
+    nb.className = 'btn btn-next';
+  }
+}
+
+function nextStep() {
+  if (cur < 4) { cur++; updateUI(); return; }
+  if (!ndaOn) { alert('Please accept the Terms & Conditions / NDA before submitting.'); return; }
+  document.querySelectorAll('.section').forEach(function(s){ s.style.display='none'; });
+  document.getElementById('successScreen').style.display = 'block';
+  document.getElementById('formNav').style.display = 'none';
+  document.getElementById('refNum').textContent = 'INQ-2026-' + Math.floor(Math.random()*9000+1000);
+}
+
+function prevStep() {
+  if (cur > 1) { cur--; updateUI(); }
+}
+</script>
+
+</body>
+</html>
